@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tu carrito de compras - Albeiro Afanador Moda. Alta costura colombiana.">
+    <link rel="icon" type="image/jpeg" href="images/social/logoAlbeiro.jpeg">
+    <title>Tu carrito – Albeiro Afanador Moda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Arsenal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="header-container"></div>
+
+    <main id="MainContent" class="cart-page">
+        <h1 data-i18n="cart.title">Tu carrito</h1>
+        
+        <div class="cart-empty">
+            <p data-i18n="cart.empty">Tu carrito esta vacío</p>
+            <a href="collections/frontpage.html" class="btn" data-i18n="cart.continueShopping">Seguir comprando</a>
+        </div>
+
+        <div class="cart-content" style="display: none;">
+            <div class="cart-items">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th data-i18n="cart.product">Producto</th>
+                            <th data-i18n="cart.quantity">Cantidad</th>
+                            <th data-i18n="cart.total">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-items-body">
+                    </tbody>
+                </table>
+            </div>
+            <div class="cart-summary">
+                <h3 data-i18n="cart.estimatedTotal">Total estimado</h3>
+                <p class="cart-total" id="cart-total">$0,00 COP</p>
+                <p class="cart-note" data-i18n="cart.note">Impuestos, descuentos y envío calculados en la pantalla de pago</p>
+                <a href="checkout.html" class="btn btn-checkout" data-i18n="cart.checkout">Pagar pedido</a>
+                <a href="collections/frontpage.html" class="continue-shopping" data-i18n="cart.continueShopping">Seguir comprando</a>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script src="js/translations.js"></script>
+    <script src="js/templates.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagar – Albeiro Afanador Moda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blue: #000000;
+            --blue-dark: #000000;
+            --blue-tint: #f5f5f5;
+            --error: #d82c2c;
+            --border: #e5e5e5;
+            --border-dark: #cccccc;
+            --text: #000000;
+            --muted: #888888;
+            --field-radius: 0;
+            --font: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: var(--font);
+            color: var(--text);
+            background: #fff;
+            -webkit-font-smoothing: antialiased;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        a { color: var(--blue); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        /* ---------- Layout ---------- */
+        .checkout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 100vh;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .checkout-main {
+            padding: 40px clamp(24px, 6vw, 90px) 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+        .main-inner { width: 100%; max-width: 560px; }
+        .checkout-aside {
+            background: #fafafa;
+            border-left: 1px solid #e5e5e5;
+            padding: 40px clamp(24px, 5vw, 70px) 60px;
+        }
+        .aside-inner { width: 100%; max-width: 460px; }
+
+        /* ---------- Brand header ---------- */
+        .brand {
+            padding-bottom: 26px;
+            margin-bottom: 28px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        .brand img { height: 42px; width: auto; }
+        .brand .brand-text {
+            font-size: 18px; letter-spacing: 0.3em; font-weight: 300; color: var(--text);
+        }
+
+        /* ---------- Sections ---------- */
+        .section { margin-bottom: 32px; }
+        .section-head {
+            display: flex; align-items: baseline; justify-content: space-between;
+            margin-bottom: 14px;
+        }
+        .section h2 {
+            font-size: 14px; font-weight: 300; letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+        .section-head a { font-size: 12px; font-weight: 300; letter-spacing: 0.1em; text-decoration: underline; }
+        .subtle { color: var(--muted); font-size: 13px; margin-bottom: 14px; font-weight: 300; letter-spacing: 0.05em; }
+
+        /* ---------- Fields ---------- */
+        .field { position: relative; margin-bottom: 12px; }
+        .row { display: flex; gap: 12px; }
+        .row .field { flex: 1; }
+        .field input, .field select {
+            width: 100%;
+            height: 50px;
+            padding: 18px 14px 6px;
+            border: 1px solid var(--border-dark);
+            border-radius: var(--field-radius);
+            font-family: var(--font);
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            color: var(--text);
+            background: #fff;
+            appearance: none;
+        }
+        .field select { padding-top: 8px; cursor: pointer; font-weight: 300; }
+        .field input::placeholder { color: transparent; font-weight: 300; }
+        .field input:focus, .field select:focus {
+            outline: none;
+            border-color: #000;
+            box-shadow: 0 0 0 1px #000;
+        }
+        /* Floating label */
+        .field .flabel {
+            position: absolute;
+            left: 14px; top: 16px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            pointer-events: none;
+            transition: all .12s ease;
+        }
+        .field input:focus + .flabel,
+        .field input:not(:placeholder-shown) + .flabel,
+        .field.filled .flabel,
+        .field select + .flabel {
+            top: 7px; font-size: 11px;
+        }
+        .field select + .flabel { color: var(--muted); font-weight: 300; }
+        /* select caret */
+        .field.has-select::after {
+            content: "";
+            position: absolute; right: 16px; top: 21px;
+            width: 8px; height: 8px;
+            border-right: 1px solid #888; border-bottom: 1px solid #888;
+            transform: rotate(45deg);
+            pointer-events: none;
+        }
+        /* trailing icons */
+        .field .trail {
+            position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+            color: #ccc; display: flex; align-items: center;
+        }
+        .field .trail svg { width: 18px; height: 18px; }
+        .help-dot {
+            width: 18px; height: 18px; border-radius: 50%;
+            border: 1px solid #ccc; color: #888;
+            font-size: 11px; display: inline-flex; align-items: center; justify-content: center;
+            cursor: help; font-weight: 300;
+        }
+        /* error state */
+        .field.error input, .field.error select { border-color: #d82c2c; box-shadow: 0 0 0 1px #d82c2c; }
+        .field .err-msg { display: none; color: var(--error); font-size: 12px; margin-top: 5px; font-weight: 300; }
+        .field.error .err-msg { display: block; }
+
+        /* ---------- Checkboxes ---------- */
+        .check {
+            display: flex; align-items: center; gap: 10px;
+            margin: 12px 0; font-size: 13px; color: #888; cursor: pointer;
+            font-weight: 300; letter-spacing: 0.05em;
+        }
+        .check input {
+            appearance: none; width: 18px; height: 18px; min-width: 18px;
+            border: 1px solid var(--border-dark); border-radius: 4px; cursor: pointer;
+            position: relative; background: #fff;
+        }
+        .check input:checked { background: #000; border-color: #000; }
+        .check input:checked::after {
+            content: ""; position: absolute; left: 5px; top: 2px;
+            width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        /* ---------- Shipping method ---------- */
+        .ship-box {
+            border: 1px solid #e5e5e5; border-radius: var(--field-radius); overflow: hidden;
+        }
+        .ship-opt {
+            display: flex; align-items: center; gap: 12px;
+            padding: 16px; cursor: pointer;
+        }
+        .ship-opt.selected { background: #f5f5f5; border: 1px solid #000; margin: -1px; border-radius: var(--field-radius); }
+        .ship-opt .radio, .pay-opt .radio {
+            width: 18px; height: 18px; min-width: 18px; border-radius: 50%;
+            border: 1px solid var(--border-dark); position: relative; background: #fff;
+        }
+        .ship-opt.selected .radio, .pay-opt.selected .radio { border: 5px solid #000; }
+        .ship-opt .name { flex: 1; font-weight: 300; font-size: 14px; letter-spacing: 0.05em; }
+        .ship-opt .price { font-weight: 300; letter-spacing: 0.05em; }
+
+        /* ---------- Payment ---------- */
+        .pay-box { border: 1px solid #e5e5e5; border-radius: var(--field-radius); overflow: hidden; }
+        .pay-opt-head {
+            display: flex; align-items: center; gap: 12px;
+            padding: 15px 16px; cursor: pointer;
+        }
+        .pay-opt.selected > .pay-opt-head { background: #f5f5f5; }
+        .pay-opt .name { flex: 1; font-weight: 300; letter-spacing: 0.05em; }
+        .pay-opt + .pay-opt { border-top: 1px solid var(--border); }
+        .pay-body { padding: 4px 16px 18px; background: #fafafa; display: none; }
+        .pay-opt.selected .pay-body { display: block; }
+        .card-brands { display: flex; gap: 5px; align-items: center; }
+        .brand-badge {
+            height: 24px; min-width: 38px; border-radius: 5px;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 9px; font-weight: 700; color: #fff; letter-spacing: 0.05em;
+            padding: 0 7px;
+        }
+        .b-visa { background: #1434CB; font-style: italic; font-size: 10px; }
+        .b-mc { background: #1A1F2B; }
+        .b-amex { background: #016FD0; }
+        .b-diners { background: #fff; border: 1px solid #e0e0e0; color: #0079BE; }
+        .b-more { background: #f5f5f5; color: #888; border: 1px solid #e0e0e0; }
+        .pay-note { font-size: 12px; color: var(--muted); margin: 8px 0 12px; font-weight: 300; letter-spacing: 0.05em; }
+
+        /* ---------- Pay button ---------- */
+        .pay-btn {
+            width: 100%; height: 54px; margin-top: 8px;
+            background: var(--blue); color: #fff; border: none;
+            border-radius: var(--field-radius); font-family: var(--font);
+            font-size: 14px; font-weight: 300; letter-spacing: 0.25em;
+            text-transform: uppercase; cursor: pointer;
+            transition: background .15s ease;
+        }
+        .pay-btn:hover { background: #333; }
+
+        .foot-links {
+            display: flex; gap: 18px; flex-wrap: wrap;
+            margin-top: 26px; padding-top: 20px; border-top: 1px solid #e5e5e5;
+            font-size: 12px;
+        }
+        .foot-links a { 
+            color: var(--text); 
+            font-weight: 300;
+            letter-spacing: 0.1em;
+        }
+
+        /* ---------- Summary (aside) ---------- */
+        .sum-items { margin-bottom: 22px; }
+        .sum-item { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+        .sum-thumb {
+            position: relative; width: 66px; height: 66px; min-width: 66px;
+            border-radius: 0; border: 1px solid #e5e5e5; overflow: hidden; background: #fff;
+        }
+        .sum-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .sum-qty {
+            position: absolute; top: -8px; right: -8px;
+            width: 22px; height: 22px; border-radius: 50%;
+            background: #000; color: #fff; font-size: 11px; font-weight: 300;
+            display: flex; align-items: center; justify-content: center;
+            letter-spacing: 0.05em;
+        }
+        .sum-item .info { flex: 1; font-weight: 300; }
+        .sum-item .i-name { font-weight: 300; font-size: 14px; letter-spacing: 0.05em; }
+        .sum-item .i-variant { color: var(--muted); font-size: 13px; margin-top: 2px; font-weight: 300; }
+        .sum-item .i-price { font-weight: 300; white-space: nowrap; letter-spacing: 0.05em; }
+        .sum-remove {
+            position: absolute; top: -6px; right: -6px;
+            width: 20px; height: 20px; border-radius: 50%;
+            background: #fff; border: 1px solid #ddd;
+            color: #888; font-size: 11px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all 0.2s;
+            line-height: 1;
+        }
+        .sum-remove:hover { background: #e74c3c; color: #fff; border-color: #e74c3c; }
+        .sum-item { position: relative; }
+
+        .discount { display: flex; gap: 10px; margin: 4px 0 22px; }
+        .discount input {
+            flex: 1; height: 46px; padding: 0 14px;
+            border: 1px solid var(--border-dark); border-radius: var(--field-radius);
+            font-family: var(--font); font-size: 14px; font-weight: 300;
+            letter-spacing: 0.05em;
+        }
+        .discount input:focus { outline: none; border-color: #000; box-shadow: 0 0 0 1px #000; }
+        .discount button {
+            height: 46px; padding: 0 18px; border: 1px solid #e5e5e5; border-radius: var(--field-radius);
+            background: transparent; color: #888; font-family: var(--font);
+            font-weight: 300; font-size: 13px; letter-spacing: 0.15em;
+            text-transform: uppercase; cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .discount button:hover {
+            background: #000;
+            color: #fff;
+            border-color: #000;
+        }
+        .sum-line { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; }
+        .sum-line .lbl { color: #888; font-weight: 300; letter-spacing: 0.05em; }
+        .sum-total {
+            display: flex; justify-content: space-between; align-items: baseline;
+            padding-top: 18px; margin-top: 8px; border-top: 1px solid #e5e5e5;
+        }
+        .sum-total .lbl { font-size: 14px; font-weight: 300; letter-spacing: 0.15em; text-transform: uppercase; }
+        .sum-total .amt { font-size: 20px; font-weight: 300; letter-spacing: 0.1em; }
+        .sum-total .cur { font-size: 12px; color: var(--muted); font-weight: 300; margin-right: 6px; letter-spacing: 0.05em; }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 900px) {
+            .checkout { grid-template-columns: 1fr; }
+            .checkout-aside { order: -1; border-left: none; border-bottom: 1px solid #e5e5e5; padding-bottom: 32px; }
+            .checkout-main { align-items: stretch; padding-top: 28px; }
+            .main-inner, .aside-inner { max-width: 620px; margin: 0 auto; }
+        }
+        @media (max-width: 520px) {
+            .row { flex-direction: column; gap: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="checkout">
+        <!-- ============ LEFT: FORM ============ -->
+        <div class="checkout-main">
+            <div class="main-inner">
+                <div class="brand">
+                    <a href="collections/frontpage.html"><img src="images/social/logoAlbeiro.jpeg" alt="Albeiro Afanador Moda"></a>
+                </div>
+
+                <form id="checkoutForm" novalidate>
+                    <!-- Contacto -->
+                    <div class="section">
+                        <div class="section-head">
+                            <h2>Contacto</h2>
+                        </div>
+                        <div class="field" data-err="Introduce un correo electrónico o número de teléfono." data-required>
+                            <input type="text" id="email" placeholder=" ">
+                            <span class="flabel">Email o número de teléfono móvil</span>
+                            <span class="trail"><span class="help-dot">?</span></span>
+                            <div class="err-msg"></div>
+                        </div>
+                        <label class="check">
+                            <input type="checkbox" id="news">
+                            Enviarme novedades y ofertas por correo electrónico
+                        </label>
+                    </div>
+
+                    <!-- Entrega -->
+                    <div class="section">
+                        <h2 style="margin-bottom:14px;">Entrega</h2>
+                        <div class="field has-select">
+                            <select id="country">
+                                <option value="CO" selected>Colombia</option>
+                            </select>
+                            <span class="flabel">País / Región</span>
+                        </div>
+                        <div class="row">
+                            <div class="field">
+                                <input type="text" id="firstName" placeholder=" ">
+                                <span class="flabel">Nombre (opcional)</span>
+                            </div>
+                            <div class="field" data-err="Introduce un apellido" data-required>
+                                <input type="text" id="lastName" placeholder=" ">
+                                <span class="flabel">Apellidos</span>
+                                <div class="err-msg"></div>
+                            </div>
+                        </div>
+                        <div class="field" data-err="Introduce una dirección" data-required>
+                            <input type="text" id="address" placeholder=" ">
+                            <span class="flabel">Dirección</span>
+                            <div class="err-msg"></div>
+                        </div>
+                        <div class="field">
+                            <input type="text" id="address2" placeholder=" ">
+                            <span class="flabel">Casa, apartamento, etc. (opcional)</span>
+                        </div>
+                        <div class="row">
+                            <div class="field" data-err="Introduce la ciudad" data-required>
+                                <input type="text" id="city" placeholder=" ">
+                                <span class="flabel">Ciudad</span>
+                                <div class="err-msg"></div>
+                            </div>
+                            <div class="field has-select">
+                                <select id="province">
+                                    <option value="Amazonas">Amazonas</option>
+                                    <option value="Antioquia">Antioquia</option>
+                                    <option value="Arauca">Arauca</option>
+                                    <option value="Atlántico">Atlántico</option>
+                                    <option value="Bogotá" selected>Bogotá</option>
+                                    <option value="Bolívar">Bolívar</option>
+                                    <option value="Boyacá">Boyacá</option>
+                                    <option value="Caldas">Caldas</option>
+                                    <option value="Caquetá">Caquetá</option>
+                                    <option value="Casanare">Casanare</option>
+                                    <option value="Cauca">Cauca</option>
+                                    <option value="Cesar">Cesar</option>
+                                    <option value="Chocó">Chocó</option>
+                                    <option value="Córdoba">Córdoba</option>
+                                    <option value="Cundinamarca">Cundinamarca</option>
+                                    <option value="Guainía">Guainía</option>
+                                    <option value="Guaviare">Guaviare</option>
+                                    <option value="Huila">Huila</option>
+                                    <option value="La Guajira">La Guajira</option>
+                                    <option value="Magdalena">Magdalena</option>
+                                    <option value="Meta">Meta</option>
+                                    <option value="Nariño">Nariño</option>
+                                    <option value="Norte de Santander">Norte de Santander</option>
+                                    <option value="Putumayo">Putumayo</option>
+                                    <option value="Quindío">Quindío</option>
+                                    <option value="Risaralda">Risaralda</option>
+                                    <option value="San Andrés y Providencia">San Andrés y Providencia</option>
+                                    <option value="Santander">Santander</option>
+                                    <option value="Sucre">Sucre</option>
+                                    <option value="Tolima">Tolima</option>
+                                    <option value="Valle del Cauca">Valle del Cauca</option>
+                                    <option value="Vaupés">Vaupés</option>
+                                    <option value="Vichada">Vichada</option>
+                                </select>
+                                <span class="flabel">Provincia / Estado</span>
+                            </div>
+                            <div class="field">
+                                <input type="text" id="postal" placeholder=" ">
+                                <span class="flabel">Código postal (opcional)</span>
+                            </div>
+                        </div>
+                        <label class="check">
+                            <input type="checkbox" id="saveInfo">
+                            Guardar mi información y consultar más rápidamente la próxima vez
+                        </label>
+                    </div>
+
+                    <!-- Métodos de envío -->
+                    <div class="section">
+                        <h2 style="margin-bottom:14px;">Métodos de envío</h2>
+                        <div class="ship-box">
+                            <div class="ship-opt selected">
+                                <span class="radio"></span>
+                                <span class="name">Standard (5%)</span>
+                                <span class="price" id="shipPrice">10%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pago -->
+                    <div class="section">
+                        <h2 style="margin-bottom:6px;">Pago</h2>
+                        <p class="subtle">Todas las transacciones son seguras y están encriptadas.</p>
+
+                        <div class="pay-box">
+                            <!-- Tarjeta de crédito -->
+                            <div class="pay-opt selected" data-pay="card">
+                                <div class="pay-opt-head">
+                                    <span class="radio"></span>
+                                    <span class="name">Tarjeta de crédito</span>
+                                    <span class="card-brands">
+                                        <span class="brand-badge b-amex">AMEX</span>
+                                        <span class="brand-badge b-diners"><svg width="20" height="14" viewBox="0 0 20 14"><circle cx="7" cy="7" r="5" fill="none" stroke="#0079BE" stroke-width="1.2"/><path d="M5.5 3.5a5 5 0 000 7M8 2.5a5 5 0 010 9" fill="none" stroke="#0079BE" stroke-width="1.2"/></svg></span>
+                                        <span class="brand-badge b-mc"><svg width="20" height="14" viewBox="0 0 20 14"><circle cx="7.5" cy="7" r="5" fill="#EB001B"/><circle cx="12.5" cy="7" r="5" fill="#F79E1B"/><path d="M10 3.2a5 5 0 010 7.6 5 5 0 000-7.6z" fill="#FF5F00"/></svg></span>
+                                        <span class="brand-badge b-visa">VISA</span>
+                                    </span>
+                                </div>
+                                <div class="pay-body">
+                                    <div class="field" data-err="Introduce un número de tarjeta" data-required data-cardgroup>
+                                        <input type="text" id="cardNumber" placeholder=" " inputmode="numeric">
+                                        <span class="flabel">Número de tarjeta</span>
+                                        <span class="trail">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                            </svg>
+                                        </span>
+                                        <div class="err-msg"></div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="field" data-err="Introduce una fecha de vencimiento válida" data-required data-cardgroup>
+                                            <input type="text" id="cardExpiry" placeholder=" " inputmode="numeric">
+                                            <span class="flabel">Fecha de vencimiento (MM / AA)</span>
+                                            <div class="err-msg"></div>
+                                        </div>
+                                        <div class="field" data-err="Introduce el código de seguridad (CVV) de tu tarjeta" data-required data-cardgroup>
+                                            <input type="text" id="cardCvc" placeholder=" " inputmode="numeric">
+                                            <span class="flabel">Código de seguridad</span>
+                                            <span class="trail"><span class="help-dot">?</span></span>
+                                            <div class="err-msg"></div>
+                                        </div>
+                                    </div>
+                                    <div class="field" data-err="Introduce tu nombre exactamente como aparece en tu tarjeta" data-required data-cardgroup>
+                                        <input type="text" id="cardName" placeholder=" ">
+                                        <span class="flabel">Nombre del titular</span>
+                                        <div class="err-msg"></div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="field has-select" style="max-width:130px;">
+                                            <select id="docType">
+                                                <option value="CC" selected>C.C.</option>
+                                                <option value="CE">C.E.</option>
+                                                <option value="NIT">NIT</option>
+                                                <option value="PAS">Pasaporte</option>
+                                            </select>
+                                            <span class="flabel">Documento</span>
+                                        </div>
+                                        <div class="field" data-err="El número de documento es obligatorio" data-required data-cardgroup>
+                                            <input type="text" id="docNumber" placeholder=" " inputmode="numeric">
+                                            <span class="flabel">Número de documento</span>
+                                            <div class="err-msg"></div>
+                                        </div>
+                                    </div>
+                                    <div class="field has-select">
+                                        <select id="installments">
+                                            <option value="1" selected>1 cuota</option>
+                                            <option value="2">2 cuotas</option>
+                                            <option value="3">3 cuotas</option>
+                                            <option value="6">6 cuotas</option>
+                                            <option value="12">12 cuotas</option>
+                                            <option value="24">24 cuotas</option>
+                                            <option value="36">36 cuotas</option>
+                                        </select>
+                                        <span class="flabel">Cuotas</span>
+                                    </div>
+                                    <p class="pay-note">Si hay intereses, los aplicará y cobrará tu banco.</p>
+                                    <label class="check" style="margin-bottom:2px;">
+                                        <input type="checkbox" id="sameBilling" checked>
+                                        Usar la dirección de envío como dirección de facturación
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Wompi -->
+                            <div class="pay-opt" data-pay="wompi">
+                                <div class="pay-opt-head">
+                                    <span class="radio"></span>
+                                    <span class="name">Wompi</span>
+                                    <span class="card-brands">
+                                        <span class="brand-badge b-visa">VISA</span>
+                                        <span class="brand-badge b-mc"><svg width="20" height="14" viewBox="0 0 20 14"><circle cx="7.5" cy="7" r="5" fill="#EB001B"/><circle cx="12.5" cy="7" r="5" fill="#F79E1B"/><path d="M10 3.2a5 5 0 010 7.6 5 5 0 000-7.6z" fill="#FF5F00"/></svg></span>
+                                        <span class="brand-badge b-amex">AMEX</span>
+                                        <span class="brand-badge b-more">+3</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="pay-btn">Pagar ahora</button>
+
+                    <div class="foot-links">
+                        <a href="#">Política de reembolso</a>
+                        <a href="#">Política de privacidad</a>
+                        <a href="#">Términos del servicio</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- ============ RIGHT: SUMMARY ============ -->
+        <div class="checkout-aside">
+            <div class="aside-inner">
+                <div class="sum-items" id="summaryItems"></div>
+
+                <div class="sum-line">
+                    <span class="lbl">Subtotal</span>
+                    <span id="subtotal">$ 0,00</span>
+                </div>
+                <div class="sum-line">
+                    <span class="lbl">Envío</span>
+                    <span id="shippingCost">$ 40.000,00</span>
+                </div>
+                <div class="sum-total">
+                    <span class="lbl">Total</span>
+                    <span><span class="cur">COP</span><span class="amt" id="total">$ 0,00</span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SHIPPING_RATE = 0.05; // 5% del subtotal
+
+        function loadCart() {
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            if (!cart.length) {
+                // Demo fallback so the checkout always shows a product
+                cart = [{ name: 'Altair Dress', variant: '4 / Black', price: 8500000, quantity: 1, image: 'images/products/product-10.jpg' }];
+            }
+            return cart;
+        }
+
+        function formatPrice(n) {
+            return new Intl.NumberFormat('es-CO', {
+                style: 'currency', currency: 'COP', minimumFractionDigits: 2
+            }).format(n).replace('COP', '$').replace(/\s+/, ' ').trim();
+        }
+
+        function removeCheckoutItem(index) {
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderSummary();
+            if (cart.length === 0) {
+                window.location.href = 'cart.html';
+            }
+        }
+
+        function renderSummary() {
+            const cart = loadCart();
+            const box = document.getElementById('summaryItems');
+            let subtotal = 0;
+            box.innerHTML = cart.map((item, index) => {
+                subtotal += item.price * item.quantity;
+                const variant = item.variant || (item.size ? item.size + (item.color ? ' / ' + item.color : '') : '');
+                return `
+                    <div class="sum-item">
+                        <div class="sum-thumb">
+                            <img src="${item.image}" alt="${item.name}">
+                            <span class="sum-qty">${item.quantity}</span>
+                        </div>
+                        <div class="info">
+                            <div class="i-name">${item.name}</div>
+                            ${variant ? `<div class="i-variant">${variant}</div>` : ''}
+                        </div>
+                        <div class="i-price">${formatPrice(item.price * item.quantity)}</div>
+                        <button class="sum-remove" onclick="removeCheckoutItem(${index})" title="Eliminar">✕</button>
+                    </div>`;
+            }).join('');
+
+            const shipping = Math.round(subtotal * SHIPPING_RATE);
+            const total = subtotal + shipping;
+            document.getElementById('subtotal').textContent = formatPrice(subtotal);
+            document.getElementById('shippingCost').textContent = formatPrice(shipping);
+            document.getElementById('shipPrice').textContent = formatPrice(shipping);
+            document.getElementById('total').textContent = formatPrice(total);
+        }
+
+        // Payment method toggle
+        document.querySelectorAll('.pay-opt').forEach(opt => {
+            opt.querySelector('.pay-opt-head').addEventListener('click', () => {
+                document.querySelectorAll('.pay-opt').forEach(o => o.classList.remove('selected'));
+                opt.classList.add('selected');
+            });
+        });
+
+        // Card number formatting
+        document.getElementById('cardNumber').addEventListener('input', e => {
+            let v = e.target.value.replace(/\D/g, '').substring(0, 19);
+            e.target.value = v.match(/.{1,4}/g)?.join(' ') || v;
+        });
+        // Expiry formatting
+        document.getElementById('cardExpiry').addEventListener('input', e => {
+            let v = e.target.value.replace(/\D/g, '').substring(0, 4);
+            e.target.value = v.length >= 3 ? v.substring(0, 2) + ' / ' + v.substring(2) : v;
+        });
+
+        // Validation on submit
+        document.getElementById('checkoutForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const cardActive = document.querySelector('.pay-opt[data-pay="card"]').classList.contains('selected');
+            let firstError = null;
+            document.querySelectorAll('.field[data-required]').forEach(field => {
+                // Skip card-only fields when Wompi is selected
+                if (field.hasAttribute('data-cardgroup') && !cardActive) {
+                    field.classList.remove('error');
+                    return;
+                }
+                const input = field.querySelector('input, select');
+                const msg = field.querySelector('.err-msg');
+                if (!input.value.trim()) {
+                    field.classList.add('error');
+                    if (msg) msg.textContent = field.getAttribute('data-err');
+                    if (!firstError) firstError = field;
+                } else {
+                    field.classList.remove('error');
+                }
+            });
+            if (firstError) {
+                firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                firstError.querySelector('input, select').focus();
+                return;
+            }
+            
+            // Construir mensaje de WhatsApp con el pedido
+            const cart = loadCart();
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = Math.round(subtotal * SHIPPING_RATE);
+            const total = subtotal + shipping;
+            
+            let mensaje = '🛍️ *NUEVO PEDIDO - Albeiro Afanador Moda*\n\n';
+            mensaje += '*Productos:*\n';
+            cart.forEach(item => {
+                mensaje += `• ${item.name} x${item.quantity} - ${formatPrice(item.price * item.quantity)}\n`;
+            });
+            mensaje += `\n*Subtotal:* ${formatPrice(subtotal)}`;
+            mensaje += `\n*Envío (5%):* ${formatPrice(shipping)}`;
+            mensaje += `\n*TOTAL: ${formatPrice(total)} COP*\n\n`;
+            
+            const nombre = document.getElementById('firstName').value + ' ' + document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const direccion = document.getElementById('address').value;
+            const ciudad = document.getElementById('city').value;
+            
+            mensaje += '*Datos de envío:*\n';
+            mensaje += `Nombre: ${nombre.trim()}\n`;
+            mensaje += `Email: ${email}\n`;
+            mensaje += `Dirección: ${direccion}\n`;
+            mensaje += `Ciudad: ${ciudad}\n`;
+            
+            const whatsappUrl = 'https://wa.me/573142526579?text=' + encodeURIComponent(mensaje);
+            
+            localStorage.removeItem('cart');
+            window.open(whatsappUrl, '_blank');
+            window.location.href = 'index.html';
+        });
+
+        // Clear error as user types
+        document.querySelectorAll('.field[data-required] input, .field[data-required] select').forEach(el => {
+            el.addEventListener('input', () => el.closest('.field').classList.remove('error'));
+        });
+
+        renderSummary();
+    </script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WHITE PEARL DRESS – Albeiro Afanador Moda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Arsenal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header-container"></div>
+
+    <main id="MainContent">
+        <div class="product-page">
+            <div class="product-gallery">
+                <div class="product-main-image">
+                    <img src="../images/products/vestido-1.jpg" alt="WHITE PEARL DRESS" id="mainImage">
+                </div>
+                <div class="product-thumbnails">
+                    <img src="../images/products/vestido-1.jpg" alt="Thumbnail 1" class="active" onclick="changeImage(this)">
+                    <img src="../images/products/vestido-1-hover.jpg" alt="Thumbnail 2" onclick="changeImage(this)">
+                </div>
+            </div>
+
+            <div class="product-details">
+                <h1>WHITE PEARL DRESS</h1>
+                <p class="price">$16.500.000,00 COP</p>
+                
+                <div class="product-description">
+                    <p>Vestido de fiesta confeccionado a mano con telas de la más alta calidad. Diseño elegante y sofisticado para ocasiones especiales.</p>
+                    <p>Cada pieza es única y está diseñada para resaltar la feminidad y confianza de quien lo lleva.</p>
+                </div>
+
+                <div class="product-options">
+                    <span class="option-label">Talla</span>
+                    <div class="option-buttons">
+                        <button class="option-btn">4</button>
+                        <button class="option-btn">6</button>
+                        <button class="option-btn selected">8</button>
+                        <button class="option-btn">10</button>
+                        <button class="option-btn">12</button>
+                        <button class="option-btn">14</button>
+                        <button class="option-btn">16</button>
+                    </div>
+                </div>
+
+                <div class="quantity-selector">
+                    <span class="option-label">Cantidad</span>
+                    <button onclick="updateQuantity(-1)">-</button>
+                    <input type="number" value="1" min="1" id="quantity">
+                    <button onclick="updateQuantity(1)">+</button>
+                </div>
+
+                <button class="add-to-cart-btn" onclick="addToCartFromPage()">AGREGAR AL CARRITO</button>
+
+                <button class="buy-now-btn" onclick="buyNow()">COMPRAR AHORA</button>
+
+                <div class="product-measures">
+                    <p class="measures-note">Nuestros diseños vienen por tallas, pero si prefieres envíanos tus medidas para ajustarlo</p>
+                    <div class="measure-field">
+                        <label>Busto</label>
+                        <input type="text" placeholder="90cm" id="busto">
+                    </div>
+                    <div class="measure-field">
+                        <label>Cintura</label>
+                        <input type="text" placeholder="80cm" id="cintura">
+                    </div>
+                    <div class="measure-field">
+                        <label>Cadera</label>
+                        <input type="text" placeholder="100cm" id="cadera">
+                    </div>
+                    <div class="measure-field">
+                        <label>Estatura</label>
+                        <input type="text" placeholder="160cm" id="estatura">
+                    </div>
+                    <div class="measure-field notes">
+                        <label>Notas</label>
+                        <textarea placeholder="Indicaciones adicionales..." id="notas" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="product-meta">
+                    <p><strong>SKU:</strong> EQ-WHITE-</p>
+                    <p><strong>Categoría:</strong> Vestidos</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="instagram-section">
+            <h3>SIGUENOS EN INSTAGRAM</h3>
+            <div class="instagram-grid">
+                <img src="../images/social/ig-1.jpg" alt="Instagram 1">
+                <img src="../images/social/ig-2.jpg" alt="Instagram 2">
+                <img src="../images/social/ig-3.jpg" alt="Instagram 3">
+                <img src="../images/social/ig-4.jpg" alt="Instagram 4">
+                <img src="../images/social/ig-5.jpg" alt="Instagram 5">
+                <img src="../images/social/ig-6.jpg" alt="Instagram 6">
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script src="../js/translations.js"></script>
+    <script src="../js/templates.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/cart.js"></script>
+    <script>
+        function changeImage(img) {
+            document.getElementById('mainImage').src = img.src;
+            document.querySelectorAll('.product-thumbnails img').forEach(i => i.classList.remove('active'));
+            img.classList.add('active');
+        }
+
+        function updateQuantity(change) {
+            const input = document.getElementById('quantity');
+            const newValue = parseInt(input.value) + change;
+            if (newValue >= 1) {
+                input.value = newValue;
+            }
+        }
+
+        
+        function buyNow() {
+            const product = {
+                id: document.querySelector('.product-details h1').textContent.toLowerCase().replace(/\s+/g, '-'),
+                name: document.querySelector('.product-details h1').textContent,
+                price: parseInt(document.querySelector('.product-details .price').textContent.replace(/[^0-9]/g, '').slice(0, -2)),
+                image: document.getElementById('mainImage').src
+            };
+            const quantity = parseInt(document.getElementById('quantity').value);
+            for (let i = 0; i < quantity; i++) {
+                addToCart(product);
+            }
+            window.location.href = '../checkout.html';
+        }
+
+        function addToCartFromPage() {
+            const product = {
+                id: 'white-lotus-mini-dress-copy',
+                name: 'WHITE PEARL DRESS',
+                price: 16500000,
+                image: document.getElementById('mainImage').src
+            };
+            const quantity = parseInt(document.getElementById('quantity').value);
+            for (let i = 0; i < quantity; i++) {
+                addToCart(product);
+            }
+            alert('¡Producto agregado al carrito!');
+        }
+
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+    </script>
+</body>
+</html>

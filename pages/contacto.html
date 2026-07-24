@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contacta a Albeiro Afanador Moda. Agenda tu cita para diseño personalizado. Cra. 28 #52-32, Teusaquillo, Bogotá.">
+    <link rel="icon" type="image/jpeg" href="../images/social/logoAlbeiro.jpeg">
+    <title>Contacto – Albeiro Afanador Moda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Arsenal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="header-container"></div>
+
+    <main id="MainContent">
+        <section class="page-hero">
+            <img src="../images/collections/collection-essenza.jpg" alt="Contacto">
+            <div class="page-hero-content">
+                <h1 data-i18n="contact.title">CONTACTO</h1>
+                <p data-i18n="contact.subtitle">Agenda tu cita con nosotros</p>
+            </div>
+        </section>
+
+        <section class="page-content">
+            <div class="contact-section">
+                <div class="contact-info">
+                    <h2 data-i18n="contact.infoTitle">Agenda tu Cita</h2>
+                    <p data-i18n="contact.infoDesc">¿Listo para crear tu vestido soñado? Contáctanos para agendar una consulta personalizada.</p>
+                    
+                    <div class="appointment-form">
+                        <div class="form-group">
+                            <label for="appt-name">Nombre completo</label>
+                            <input type="text" id="appt-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="appt-phone">Teléfono / WhatsApp</label>
+                            <input type="tel" id="appt-phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="appt-service">Servicio</label>
+                            <select id="appt-service">
+                                <option value="Consulta de diseño">Consulta de diseño</option>
+                                <option value="Vestido de novia">Vestido de novia</option>
+                                <option value="Vestido de fiesta">Vestido de fiesta</option>
+                                <option value="Ajustes y medidas">Ajustes y medidas</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="appt-date">Fecha</label>
+                            <input type="date" id="appt-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="appt-time">Hora</label>
+                            <select id="appt-time" required>
+                                <option value="">Selecciona una hora</option>
+                                <option value="9:00 AM">9:00 AM</option>
+                                <option value="9:30 AM">9:30 AM</option>
+                                <option value="10:00 AM">10:00 AM</option>
+                                <option value="10:30 AM">10:30 AM</option>
+                                <option value="11:00 AM">11:00 AM</option>
+                                <option value="11:30 AM">11:30 AM</option>
+                                <option value="12:00 PM">12:00 PM</option>
+                                <option value="2:00 PM">2:00 PM</option>
+                                <option value="2:30 PM">2:30 PM</option>
+                                <option value="3:00 PM">3:00 PM</option>
+                                <option value="3:30 PM">3:30 PM</option>
+                                <option value="4:00 PM">4:00 PM</option>
+                                <option value="4:30 PM">4:30 PM</option>
+                                <option value="5:00 PM">5:00 PM</option>
+                                <option value="5:30 PM">5:30 PM</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="appt-notes">Notas adicionales</label>
+                            <textarea id="appt-notes" rows="3" placeholder="Cuéntanos más sobre lo que necesitas..."></textarea>
+                        </div>
+                        <button type="button" class="btn" onclick="sendAppointment()">Agendar cita por WhatsApp</button>
+                    </div>
+
+                    <div class="contact-methods" style="margin-top: 30px;">
+                        <div class="contact-method">
+                            <h3>WhatsApp</h3>
+                            <a href="https://wa.me/573142526579?text=Cita" target="_blank" rel="noopener noreferrer">+57 314 252 6579</a>
+                        </div>
+                        <div class="contact-method">
+                            <h3>Email</h3>
+                            <a href="mailto:Albeiroafa@hotmail.com">Albeiroafa@hotmail.com</a>
+                        </div>
+                        <div class="contact-method">
+                            <h3>Instagram</h3>
+                            <a href="https://www.instagram.com/albeiroafanadormoda/" target="_blank" rel="noopener noreferrer">@albeiroafanadormoda</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h2 data-i18n="contact.formTitle">Envíanos un mensaje</h2>
+                    <form id="contactForm" action="https://formsubmit.co/Albeiroafa@hotmail.com" method="POST">
+                        <input type="hidden" name="_subject" value="Nuevo mensaje desde la web - Albeiro Afanador Moda">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_next" value="https://hotel-zealand-til-zoo.trycloudflare.com/pages/contacto.html">
+                        <input type="hidden" name="_template" value="table">
+                        <div class="form-group">
+                            <label for="name" data-i18n="contact.name">Nombre</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" data-i18n="contact.phone">Teléfono</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject" data-i18n="contact.subject">Asunto</label>
+                            <select id="subject" name="subject">
+                                <option value="consulta" data-i18n="contact.subjectGeneral">Consulta general</option>
+                                <option value="cita" data-i18n="contact.subjectAppointment">Agendar cita</option>
+                                <option value="novias" data-i18n="contact.subjectBridal">Información bridal</option>
+                                <option value="otro" data-i18n="contact.subjectOther">Otro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" data-i18n="contact.message">Mensaje</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn" data-i18n="contact.submit">Enviar mensaje</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="contact-location">
+                <h2 data-i18n="contact.locationTitle">Encuéntranos</h2>
+                <div class="location-content">
+                    <div class="location-map">
+                        <iframe src="https://www.google.com/maps?q=MODA+ALBEIRO+AFANADOR+Cra.+28+%2352-32+Teusaquillo+Bogot%C3%A1+Cundinamarca&output=embed" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                    <div class="location-details">
+                        <h3 data-i18n="contact.atelier">Nuestro Atelier</h3>
+                        <p><strong>MODA ALBEIRO AFANADOR</strong><br>Cra. 28 #52-32, Teusaquillo, Bogotá, Cundinamarca</p>
+                        <p data-i18n="contact.hours">Horario: Lunes a Viernes 9:00 AM - 6:00 PM</p>
+                        <p data-i18n="contact.saturday">Sábados con cita previa</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script src="../js/translations.js"></script>
+    <script src="../js/templates.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        // Set min date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('appt-date').setAttribute('min', today);
+
+        function sendAppointment() {
+            const nombre = document.getElementById('appt-name').value;
+            const phone = document.getElementById('appt-phone').value;
+            const servicio = document.getElementById('appt-service').value;
+            const fecha = document.getElementById('appt-date').value;
+            const hora = document.getElementById('appt-time').value;
+            const notas = document.getElementById('appt-notes').value;
+
+            if (!nombre || !phone || !fecha || !hora) {
+                alert('Por favor completa todos los campos obligatorios (Nombre, Teléfono, Fecha y Hora)');
+                return;
+            }
+
+            // Format date to readable
+            const fechaObj = new Date(fecha + 'T00:00:00');
+            const opciones = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const fechaFormateada = fechaObj.toLocaleDateString('es-CO', opciones);
+
+            let mensaje = '📅 *NUEVA CITA - Albeiro Afanador Moda*\n\n';
+            mensaje += `*Nombre:* ${nombre}\n`;
+            mensaje += `*Teléfono:* ${phone}\n`;
+            mensaje += `*Servicio:* ${servicio}\n`;
+            mensaje += `*Fecha:* ${fechaFormateada}\n`;
+            mensaje += `*Hora:* ${hora}\n`;
+            if (notas) {
+                mensaje += `*Notas:* ${notas}\n`;
+            }
+            mensaje += '\n¡Esperamos confirmar tu cita pronto!';
+
+            const url = 'https://wa.me/573142526579?text=' + encodeURIComponent(mensaje);
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
